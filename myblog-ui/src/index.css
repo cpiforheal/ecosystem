@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 200 100% 55%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 195 100% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 195 100% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 195 100% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 200 50% 92%;
+    --input: 200 50% 92%;
+    --ring: 200 100% 55%;
+    --radius: 0.5rem;
+
+    /* Background system variables - Bilibili-style fresh and bright */
+    --veil: rgba(255, 255, 255, 0.08);
+    --veil-gradient: rgba(255, 255, 255, 0.05);
+    --bg-base: linear-gradient(135deg, #00D4FF 0%, #5DADE2 15%, #85C1E9 30%, #AED6F1 45%, #D6EAF8 60%, #EBF5FB 75%, #F8FBFF 90%, #FFFFFF 100%);
+    --bg-radial: radial-gradient(circle at 25% 15%, rgba(0, 212, 255, 0.12) 0%, rgba(93, 173, 226, 0.08) 25%, transparent 60%);
+    --bg-texture-opacity: 0.015;
+
+    /* Glass system variables - subtle contrast for bilibili-style freshness */
+    --card-alpha: rgba(255, 255, 255, 0.85);
+    --glass-bg: var(--card-alpha);
+    --glass-border: rgba(0, 212, 255, 0.15);
+    --glass-shadow: 0 4px 16px -4px rgba(0, 212, 255, 0.08);
+    --glass-shadow-hover: 0 8px 24px -4px rgba(0, 212, 255, 0.12);
+    --glass-highlight: rgba(0, 212, 255, 0.2);
+    --transition-glass: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --blur: blur(12px);
+    --blur-glass: var(--blur);
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+
+    /* Blue-toned dark mode background system */
+    --veil: rgba(10, 22, 40, 0.4);
+    --veil-gradient: rgba(30, 58, 138, 0.15);
+    --bg-base: linear-gradient(135deg,
+      #0a1628 0%,     /* 深海蓝 */
+      #1e3a8a 15%,    /* 深蓝色 */
+      #1e40af 30%,    /* 蓝色 */
+      #2563eb 45%,    /* 亮蓝色 */
+      #1d4ed8 60%,    /* 中蓝色 */
+      #1e40af 75%,    /* 深蓝色 */
+      #1e3a8a 90%,    /* 更深蓝色 */
+      #0f172a 100%    /* 最深蓝黑 */
+    );
+    --bg-radial: radial-gradient(circle at 30% 20%,
+      rgba(37, 99, 235, 0.25) 0%,     /* 蓝色光晕 */
+      rgba(59, 130, 246, 0.15) 25%,
+      rgba(29, 78, 216, 0.08) 50%,
+      transparent 70%
+    );
+    --bg-texture-opacity: 0.08;
+
+    /* Blue-toned dark mode glass variables */
+    --card-alpha: rgba(30, 58, 138, 0.15);
+    --glass-bg: var(--card-alpha);
+    --glass-border: rgba(59, 130, 246, 0.3);
+    --glass-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.2);
+    --glass-shadow-hover: 0 25px 50px -12px rgba(37, 99, 235, 0.3);
+    --glass-highlight: rgba(147, 197, 253, 0.2);
+  }
+
+  * {
+    border-color: hsl(200 50% 92%);
+  }
+
+  .dark * {
+    border-color: hsl(217.2 32.6% 17.5%);
+  }
+
+  body {
+    background-color: hsl(0 0% 100%);
+    color: hsl(222.2 84% 4.9%);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  .dark body {
+    background-color: hsl(222.2 84% 4.9%);
+    color: hsl(210 40% 98%);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--blur-glass);
+    -webkit-backdrop-filter: var(--blur-glass);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition-glass);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--glass-highlight);
+    opacity: 0.6;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-4px) scale(1.008);
+    box-shadow: var(--glass-shadow-hover);
+    border-color: rgba(0, 212, 255, 0.4);
+  }
+
+  .glass-button {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    transition: var(--transition-glass);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(0, 212, 255, 0.25);
+    opacity: 0.5;
+  }
+
+  .glass-button:hover {
+    transform: translateY(-2px) scale(1.03);
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow: 0 4px 16px -2px rgba(0, 212, 255, 0.15);
+  }
+
+  .dark .glass-button {
+    background: rgba(30, 58, 138, 0.2);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+  }
+
+  .dark .glass-button:hover {
+    background: rgba(37, 99, 235, 0.3);
+    border-color: rgba(147, 197, 253, 0.5);
+    box-shadow: 0 4px 16px -2px rgba(59, 130, 246, 0.3);
+  }
+
+  /* 自定义滚动条 - 清新明亮风格 */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full backdrop-blur-sm;
+    background: rgba(0, 212, 255, 0.2);
+    border: 1px solid rgba(0, 212, 255, 0.1);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.35);
+    border-color: rgba(0, 212, 255, 0.2);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    @apply rounded-full backdrop-blur-sm;
+    background: rgba(59, 130, 246, 0.3);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.5);
+    border-color: rgba(147, 197, 253, 0.3);
+  }
+}
